@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Nexus | AI Agency</title>
+
+    <style>
+/* ==========================
+   GOOGLE FONT
+==========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:#0B1120;
+    color:#fff;
+    position:relative;
+    overflow-x:hidden;
+
+}
+
+body::before,
+body::after{
+
+    content:'';
+    position:fixed;
+    width:600px;
+    height:600px;
+    border-radius:50%;
+    filter:blur(140px);
+    z-index:0;
+    pointer-events:none;
+    opacity:.25;
+
+}
+
+body::before{
+
+    background:#38BDF8;
+    top:-200px;
+    left:-200px;
+
+}
+
+body::after{
+
+    background:#8B5CF6;
+    bottom:-200px;
+    right:-200px;
+
+}
+
+header, .hero, .services, .about, .stats, .portfolio, .testimonials, .contact, footer{
+
+    position:relative;
+    z-index:1;
+
+}
+
+/* ==========================
+   NAVBAR
+==========================*/
+
+header{
+
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+    background:rgba(15,23,42,.8);
+    backdrop-filter:blur(15px);
+
+}
+
+.navbar{
+
+    width:90%;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 0;
+
+}
+
+.logo{
+
+    font-size:28px;
+    font-weight:700;
+
+    color:#38BDF8;
+
+}
+
+.logo i{
+
+    margin-right:10px;
+
+}
+
+.nav-links{
+
+    display:flex;
+    list-style:none;
+    gap:40px;
+
+}
+
+.nav-links a{
+
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+    color:#38BDF8;
+
+}
+
+.btn{
+
+    padding:12px 25px;
+
+    background:linear-gradient(100deg,#38BDF8,#8B5CF6);
+
+    border-radius:8px;
+
+    color:white;
+
+    text-decoration:none;
+
+    transition:.3s;
+    box-shadow:0 8px 24px rgba(56,189,248,0.25);
+    display:inline-block;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+    box-shadow:0 12px 32px rgba(139,92,246,0.35);
+
+}
+
+/* ==========================
+   HERO
+==========================*/
+
+.hero{
+
+    width:90%;
+    margin:auto;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:70px;
+
+}
+
+.hero-text{
+
+    flex:1;
+
+}
+
+.eyebrow-badge{
+
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    color:#38BDF8;
+    border:1px solid rgba(56,189,248,0.3);
+    background:rgba(56,189,248,0.08);
+    padding:7px 16px;
+    border-radius:100px;
+    margin-bottom:22px;
+
+}
+
+.eyebrow-badge .dot{
+
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#38BDF8;
+    box-shadow:0 0 8px #38BDF8;
+
+}
+
+.section-eyebrow{
+
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:#38BDF8;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-bottom:12px;
+
+}
+
+.hero-text h1{
+
+    font-size:60px;
+
+    margin-bottom:20px;
+
+    line-height:1.2;
+
+}
+
+.hero-text h1 .grad{
+
+    background:linear-gradient(100deg,#38BDF8,#8B5CF6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+
+}
+
+.hero-text p{
+
+    color:#CBD5E1;
+
+    line-height:1.8;
+
+    margin-bottom:30px;
+
+}
+
+.buttons{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+.btn2{
+
+    padding:12px 25px;
+
+    border:2px solid #38BDF8;
+
+    color:#38BDF8;
+
+    text-decoration:none;
+
+    border-radius:8px;
+
+    transition:.3s;
+
+}
+
+.btn2:hover{
+
+    background:#38BDF8;
+
+    color:white;
+
+}
+
+.hero-image{
+
+    flex:1;
+
+    text-align:center;
+
+}
+
+.hero-image img,
+.hero-image svg{
+
+    width:100%;
+
+    max-width:550px;
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-20px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ==========================
+   SERVICES
+==========================*/
+
+.services{
+
+    width:90%;
+    margin:100px auto;
+
+    text-align:center;
+
+}
+
+.services h2{
+
+    font-size:42px;
+
+    margin-bottom:60px;
+
+}
+
+.service-container{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+gap:30px;
+
+}
+
+.card{
+
+background:#162032;
+
+padding:40px;
+
+border-radius:20px;
+
+border:1px solid rgba(255,255,255,0.06);
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-12px);
+
+box-shadow:0 0 30px #38BDF855;
+
+border-color:rgba(56,189,248,0.4);
+
+}
+
+.card i{
+
+font-size:26px;
+
+color:#38BDF8;
+
+margin-bottom:22px;
+
+width:64px;
+height:64px;
+line-height:64px;
+text-align:center;
+border-radius:16px;
+background:linear-gradient(135deg,rgba(56,189,248,0.18),rgba(139,92,246,0.18));
+display:inline-block;
+
+}
+
+.card h3{
+
+margin-bottom:15px;
+
+}
+
+.card p{
+
+color:#CBD5E1;
+
+line-height:1.7;
+
+}
+/* ==========================
+   ABOUT SECTION
+==========================*/
+
+.about{
+
+    width:90%;
+    margin:120px auto;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:70px;
+
+}
+
+.about-image{
+
+    flex:1;
+
+}
+
+.about-image img,
+.about-image svg{
+
+    width:100%;
+    border-radius:20px;
+
+}
+
+.about-text{
+
+    flex:1;
+
+}
+
+.about-text h2{
+
+    font-size:45px;
+    margin-bottom:20px;
+
+}
+
+.about-text p{
+
+    color:#CBD5E1;
+    line-height:1.8;
+    margin-bottom:30px;
+
+}
+
+/* ==========================
+   STATISTICS
+==========================*/
+
+.stats{
+
+    width:90%;
+    margin:100px auto;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+    gap:25px;
+
+}
+
+.stat{
+
+    background:#162032;
+
+    padding:40px;
+
+    text-align:center;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    transition:.4s;
+
+}
+
+.stat:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 25px #38BDF855;
+
+    border-color:rgba(56,189,248,0.4);
+
+}
+
+.stat h1{
+
+    font-size:45px;
+
+    background:linear-gradient(100deg,#38BDF8,#8B5CF6);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+
+    margin-bottom:10px;
+
+}
+
+.stat p{
+
+    color:#CBD5E1;
+
+}
+
+/* ==========================
+   PORTFOLIO
+==========================*/
+
+.portfolio{
+
+    width:90%;
+    margin:120px auto;
+
+    text-align:center;
+
+}
+
+.portfolio h2{
+
+    font-size:45px;
+
+    margin-bottom:60px;
+
+}
+
+.portfolio-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+.project{
+
+    background:#162032;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    transition:.4s;
+
+}
+
+.project:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 25px #38BDF855;
+
+    border-color:rgba(56,189,248,0.4);
+
+}
+
+.project img{
+
+    width:100%;
+
+    height:230px;
+
+    object-fit:cover;
+    display:block;
+    transition:.5s;
+
+}
+
+.project:hover img{
+
+    transform:scale(1.06);
+
+}
+
+.project h3{
+
+    padding:20px;
+    text-align:left;
+
+}
+
+/* ==========================
+   TESTIMONIALS
+==========================*/
+
+.testimonials{
+
+    width:90%;
+
+    margin:120px auto;
+
+    text-align:center;
+
+}
+
+.testimonials h2{
+
+    font-size:45px;
+
+    margin-bottom:60px;
+
+}
+
+.reviews{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+.review{
+
+    background:#162032;
+
+    padding:35px;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    transition:.4s;
+    text-align:left;
+    position:relative;
+
+}
+
+.review::before{
+
+    content:'"';
+    font-size:60px;
+    color:rgba(56,189,248,0.25);
+    position:absolute;
+    top:10px;
+    right:24px;
+    font-family:Georgia,serif;
+    line-height:1;
+
+}
+
+.review:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 0 25px #38BDF855;
+
+    border-color:rgba(56,189,248,0.4);
+
+}
+
+.review h3{
+
+    margin-bottom:10px;
+
+}
+
+.review p{
+
+    color:#CBD5E1;
+
+    line-height:1.8;
+
+}
+/* ==========================
+   CONTACT SECTION
+==========================*/
+
+.contact{
+
+    width:90%;
+    margin:120px auto;
+    text-align:center;
+
+}
+
+.contact h2{
+
+    font-size:45px;
+    margin-bottom:50px;
+
+}
+
+.contact form{
+
+    max-width:700px;
+    margin:auto;
+
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+
+}
+
+.contact input,
+.contact textarea{
+
+    width:100%;
+
+    padding:18px;
+
+    border:1px solid rgba(255,255,255,0.06);
+
+    outline:none;
+
+    border-radius:12px;
+
+    background:#162032;
+
+    color:white;
+
+    font-size:16px;
+    transition:.3s;
+
+}
+
+.contact input:focus,
+.contact textarea:focus{
+
+    border-color:#38BDF8;
+    box-shadow:0 0 0 4px rgba(56,189,248,0.12);
+
+}
+
+.contact textarea{
+
+    resize:none;
+
+}
+
+.contact button{
+
+    padding:18px;
+
+    background:linear-gradient(100deg,#38BDF8,#8B5CF6);
+
+    border:none;
+
+    border-radius:12px;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+    box-shadow:0 8px 24px rgba(56,189,248,0.25);
+
+}
+
+.contact button:hover{
+
+    transform:translateY(-3px);
+    box-shadow:0 12px 32px rgba(139,92,246,0.35);
+
+}
+
+.error-msg{
+
+    color:#F87171;
+    font-size:14px;
+    text-align:left;
+    margin-top:-12px;
+    display:none;
+
+}
+
+/* ==========================
+   FOOTER
+==========================*/
+
+footer{
+
+    margin-top:100px;
+
+    background:#111827;
+
+    padding:50px 20px;
+
+    text-align:center;
+
+}
+
+footer h2{
+
+    color:#38BDF8;
+
+    margin-bottom:15px;
+
+}
+
+footer p{
+
+    color:#CBD5E1;
+
+    margin:12px 0;
+
+}
+
+.icons{
+
+    margin:25px 0;
+
+}
+
+.icons i{
+
+    width:50px;
+    height:50px;
+
+    line-height:50px;
+
+    text-align:center;
+
+    border-radius:50%;
+
+    background:#162032;
+
+    color:#38BDF8;
+
+    margin:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-size:20px;
+
+}
+
+.icons i:hover{
+
+    background:#38BDF8;
+
+    color:white;
+
+    transform:translateY(-6px);
+
+}
+
+/* ==========================
+   SCROLLBAR
+==========================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#38BDF8;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+
+}
+
+/* ==========================
+   RESPONSIVE
+==========================*/
+
+@media(max-width:991px){
+
+.hero{
+
+    flex-direction:column-reverse;
+    text-align:center;
+
+    padding-top:120px;
+
+}
+
+.about{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.buttons{
+
+    justify-content:center;
+
+}
+
+.hero-text h1{
+
+    font-size:45px;
+
+}
+
+.navbar{
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.nav-links{
+
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.hero-text h1{
+
+    font-size:34px;
+
+}
+
+.services h2,
+.about h2,
+.portfolio h2,
+.contact h2,
+.testimonials h2{
+
+    font-size:32px;
+
+}
+
+.btn,
+.btn2{
+
+    padding:10px 18px;
+
+}
+
+.card,
+.review,
+.project,
+.stat{
+
+    padding:25px;
+
+}
+
+}
+
+</style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">
+
+                <i class="fa-solid fa-robot"></i>
+
+                AI Nexus
+
+            </div>
+
+            <ul class="nav-links">
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#services">Services</a></li>
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#portfolio">Portfolio</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+            <a href="#contact" class="btn">Get Started</a>
+
+        </nav>
+
+    </header>
+
+    <!-- Hero -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <div class="eyebrow-badge"><span class="dot"></span>AI-Powered Digital Solutions</div>
+
+            <h1>Build The Future With <span class="grad">Artificial Intelligence</span></h1>
+
+            <p>
+
+                AI Nexus helps businesses grow using Artificial Intelligence,
+                Machine Learning, Automation and Modern Web Development.
+
+            </p>
+
+            <div class="buttons">
+
+                <a href="#services" class="btn">Our Services</a>
+
+                <a href="#portfolio" class="btn2">View Portfolio</a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="250" cy="250" r="220" fill="url(#glow)"/>
+                <circle cx="250" cy="250" r="150" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.4"/>
+                <circle cx="250" cy="250" r="100" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.6"/>
+                <circle cx="250" cy="250" r="60" fill="#162032" stroke="#38BDF8" stroke-width="2"/>
+                <text x="250" y="260" font-size="42" text-anchor="middle" fill="#38BDF8" font-family="Poppins, sans-serif">AI</text>
+                <circle cx="130" cy="150" r="8" fill="#38BDF8"/>
+                <circle cx="380" cy="130" r="6" fill="#0EA5E9"/>
+                <circle cx="410" cy="330" r="9" fill="#38BDF8"/>
+                <circle cx="110" cy="360" r="7" fill="#0EA5E9"/>
+                <circle cx="250" cy="60" r="5" fill="#38BDF8"/>
+                <line x1="130" y1="150" x2="250" y2="250" stroke="#38BDF8" stroke-width="1" opacity="0.5"/>
+                <line x1="380" y1="130" x2="250" y2="250" stroke="#38BDF8" stroke-width="1" opacity="0.5"/>
+                <line x1="410" y1="330" x2="250" y2="250" stroke="#38BDF8" stroke-width="1" opacity="0.5"/>
+                <line x1="110" y1="360" x2="250" y2="250" stroke="#38BDF8" stroke-width="1" opacity="0.5"/>
+                <line x1="250" y1="60" x2="250" y2="250" stroke="#38BDF8" stroke-width="1" opacity="0.5"/>
+            </svg>
+
+        </div>
+
+    </section>
+
+    <!-- Services -->
+
+    <section class="services" id="services">
+
+        <span class="section-eyebrow">What We Do</span>
+        <h2>Our Services</h2>
+
+        <div class="service-container">
+
+            <div class="card">
+
+                <i class="fa-solid fa-brain"></i>
+
+                <h3>Artificial Intelligence</h3>
+
+                <p>
+
+                    AI powered software and intelligent business solutions.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-code"></i>
+
+                <h3>Web Development</h3>
+
+                <p>
+
+                    Responsive websites using modern technologies.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <i class="fa-solid fa-mobile-screen-button"></i>
+
+                <h3>App Development</h3>
+
+                <p>
+
+                    Android and iOS applications for startups and businesses.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <section class="about" id="about">
+
+        <div class="about-image">
+
+            <svg viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="aboutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#162032"/>
+                        <stop offset="100%" stop-color="#0B1120"/>
+                    </linearGradient>
+                    <radialGradient id="aboutGlow" cx="50%" cy="45%" r="60%">
+                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <rect width="500" height="400" rx="24" fill="url(#aboutGrad)"/>
+                <rect width="500" height="400" rx="24" fill="url(#aboutGlow)"/>
+                <circle cx="250" cy="190" r="90" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.35"/>
+                <circle cx="250" cy="190" r="55" fill="none" stroke="#8B5CF6" stroke-width="1.5" opacity="0.5"/>
+                <circle cx="250" cy="190" r="24" fill="#0B1120" stroke="#38BDF8" stroke-width="2.5"/>
+                <path d="M240 190 l7 7 l14 -14" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="140" cy="120" r="8" fill="#38BDF8"/>
+                <circle cx="370" cy="110" r="6" fill="#8B5CF6"/>
+                <circle cx="390" cy="270" r="7" fill="#38BDF8"/>
+                <circle cx="110" cy="280" r="6" fill="#8B5CF6"/>
+                <line x1="140" y1="120" x2="250" y2="190" stroke="#38BDF8" stroke-width="1" opacity="0.4"/>
+                <line x1="370" y1="110" x2="250" y2="190" stroke="#8B5CF6" stroke-width="1" opacity="0.4"/>
+                <line x1="390" y1="270" x2="250" y2="190" stroke="#38BDF8" stroke-width="1" opacity="0.4"/>
+                <line x1="110" y1="280" x2="250" y2="190" stroke="#8B5CF6" stroke-width="1" opacity="0.4"/>
+                <text x="250" y="330" font-size="16" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" opacity="0.8">Intelligence · Automation · Growth</text>
+            </svg>
+
+        </div>
+
+        <div class="about-text">
+
+            <span class="section-eyebrow">Who We Are</span>
+            <h2>About AI Nexus</h2>
+
+            <p>
+
+                AI Nexus is a modern software agency helping companies
+                transform their businesses through Artificial Intelligence,
+                Web Development and Digital Innovation.
+
+            </p>
+
+            <a href="#contact" class="btn">Learn More</a>
+
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats">
+
+        <div class="stat">
+
+            <h1>500+</h1>
+
+            <p>Projects Completed</p>
+
+        </div>
+
+        <div class="stat">
+
+            <h1>120+</h1>
+
+            <p>Happy Clients</p>
+
+        </div>
+
+        <div class="stat">
+
+            <h1>24/7</h1>
+
+            <p>Support</p>
+
+        </div>
+
+        <div class="stat">
+
+            <h1>99%</h1>
+
+            <p>Success Rate</p>
+
+        </div>
+
+    </section>
+
+    <!-- Portfolio -->
+
+    <section class="portfolio" id="portfolio">
+
+        <span class="section-eyebrow">Our Work</span>
+        <h2>Latest Projects</h2>
+
+        <div class="portfolio-container">
+
+            <div class="project">
+
+                <img src="https://placehold.co/600x400/162032/38BDF8?text=AI+Chatbot&font=poppins" alt="AI Chatbot project">
+
+                <h3>AI Chatbot</h3>
+
+            </div>
+
+            <div class="project">
+
+                <img src="https://placehold.co/600x400/162032/38BDF8?text=E-Commerce&font=poppins" alt="E-Commerce Website project">
+
+                <h3>E-Commerce Website</h3>
+
+            </div>
+
+            <div class="project">
+
+                <img src="https://placehold.co/600x400/162032/38BDF8?text=Portfolio&font=poppins" alt="Portfolio Website project">
+
+                <h3>Portfolio Website</h3>
+
+            </div>
+
+            <div class="project">
+
+                <img src="https://placehold.co/600x400/162032/38BDF8?text=Mobile+App&font=poppins" alt="Mobile App project">
+
+                <h3>Mobile App</h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Testimonials -->
+
+    <section class="testimonials">
+
+        <span class="section-eyebrow">Testimonials</span>
+        <h2>What Clients Say</h2>
+
+        <div class="reviews">
+
+            <div class="review">
+
+                <h3>Ali Khan</h3>
+
+                <p>⭐⭐⭐⭐⭐</p>
+
+                <p>
+
+                    Amazing service and professional team.
+
+                </p>
+
+            </div>
+
+            <div class="review">
+
+                <h3>Ahmed</h3>
+
+                <p>⭐⭐⭐⭐⭐</p>
+
+                <p>
+
+                    Best AI solutions for my company.
+
+                </p>
+
+            </div>
+
+            <div class="review">
+
+                <h3>Usman</h3>
+
+                <p>⭐⭐⭐⭐⭐</p>
+
+                <p>
+
+                    Highly recommended.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section class="contact" id="contact">
+
+        <span class="section-eyebrow">Get In Touch</span>
+        <h2>Contact Us</h2>
+
+        <form id="contactForm" novalidate>
+
+            <input type="text" id="name" placeholder="Full Name" required>
+            <span class="error-msg" id="nameError">Please enter your name.</span>
+
+            <input type="email" id="email" placeholder="Email Address" required>
+            <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+
+            <input type="tel" id="phone" placeholder="Phone Number">
+
+            <textarea rows="6" id="message" placeholder="Your Message" required></textarea>
+            <span class="error-msg" id="messageError">Please enter a message.</span>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+
+        <h2>AI Nexus</h2>
+
+        <p>
+
+            Building intelligent digital solutions for the future.
+
+        </p>
+
+        <div class="icons">
+
+            <i class="fab fa-facebook"></i>
+
+            <i class="fab fa-instagram"></i>
+
+            <i class="fab fa-linkedin"></i>
+
+            <i class="fab fa-github"></i>
+
+        </div>
+
+        <p>
+
+            © 2026 AI Nexus | Designed by Umer
+
+        </p>
+
+    </footer>
+
+    <script>
+// ===============================
+// AI Nexus - script.js
+// ===============================
+
+// Smooth Scroll for Navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener("click", function(e) {
+
+        e.preventDefault();
+
+        const target = document.querySelector(this.getAttribute("href"));
+
+        if(target){
+
+            target.scrollIntoView({
+
+                behavior: "smooth"
+
+            });
+
+        }
+
+    });
+});
+
+
+// ===============================
+// Navbar Shadow on Scroll
+// ===============================
+
+const navbar = document.querySelector("header");
+
+window.addEventListener("scroll", () => {
+
+    if(window.scrollY > 50){
+
+        navbar.style.background = "#0B1120";
+        navbar.style.boxShadow = "0 5px 20px rgba(0,0,0,.3)";
+
+    }
+
+    else{
+
+        navbar.style.background = "rgba(15,23,42,.8)";
+        navbar.style.boxShadow = "none";
+
+    }
+
+});
+
+
+// ===============================
+// Contact Form + Validation
+// ===============================
+
+const form = document.getElementById("contactForm");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const messageInput = document.getElementById("message");
+
+const nameError = document.getElementById("nameError");
+const emailError = document.getElementById("emailError");
+const messageError = document.getElementById("messageError");
+
+function isValidEmail(value){
+
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return pattern.test(value);
+
+}
+
+form.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    let valid = true;
+
+    // Name check
+    if(nameInput.value.trim().length === 0){
+        nameError.style.display = "block";
+        valid = false;
+    } else {
+        nameError.style.display = "none";
+    }
+
+    // Email check
+    if(!isValidEmail(emailInput.value.trim())){
+        emailError.style.display = "block";
+        valid = false;
+    } else {
+        emailError.style.display = "none";
+    }
+
+    // Message check
+    if(messageInput.value.trim().length === 0){
+        messageError.style.display = "block";
+        valid = false;
+    } else {
+        messageError.style.display = "none";
+    }
+
+    if(!valid){
+        return;
+    }
+
+    alert("✅ Thank you! Your message has been sent.");
+    form.reset();
+
+});
+
+
+// ===============================
+// Scroll To Top Button
+// ===============================
+
+const topBtn = document.createElement("button");
+
+topBtn.innerHTML = "↑";
+
+document.body.appendChild(topBtn);
+
+topBtn.style.position = "fixed";
+topBtn.style.bottom = "25px";
+topBtn.style.right = "25px";
+topBtn.style.width = "50px";
+topBtn.style.height = "50px";
+topBtn.style.border = "none";
+topBtn.style.borderRadius = "50%";
+topBtn.style.background = "#38BDF8";
+topBtn.style.color = "#fff";
+topBtn.style.fontSize = "22px";
+topBtn.style.cursor = "pointer";
+topBtn.style.display = "none";
+topBtn.style.zIndex = "999";
+
+window.addEventListener("scroll", () => {
+
+    if(window.scrollY > 300){
+
+        topBtn.style.display = "block";
+
+    }
+
+    else{
+
+        topBtn.style.display = "none";
+
+    }
+
+});
+
+topBtn.addEventListener("click", () => {
+
+    window.scrollTo({
+
+        top:0,
+        behavior:"smooth"
+
+    });
+
+});
+
+
+// ===============================
+// Fade Animation
+// ===============================
+
+const cards = document.querySelectorAll(".card,.project,.review,.stat");
+
+const observer = new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+
+        }
+
+    });
+
+});
+
+cards.forEach(card=>{
+
+    card.style.opacity = "0";
+    card.style.transform = "translateY(50px)";
+    card.style.transition = ".8s";
+
+    observer.observe(card);
+
+});
+
+</script>
+
+</body>
+
+</html>
